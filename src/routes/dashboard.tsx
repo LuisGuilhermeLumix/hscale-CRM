@@ -21,7 +21,7 @@ import { EVENT_COLORS, EVENT_LABELS, ORIGIN_COLORS, ORIGIN_LABELS } from "@/lib/
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — Lumix - HScale CRM" },
+      { title: "Dashboard — Lumix - HScale" },
       { name: "description", content: "Métricas de recuperação de vendas em tempo real." },
     ],
   }),

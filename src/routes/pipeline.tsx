@@ -11,7 +11,7 @@ import { startOfDayUTC, endOfDayUTC } from "@/lib/dates";
 export const Route = createFileRoute("/pipeline")({
   head: () => ({
     meta: [
-      { title: "Pipeline — Lumix - HScale CRM" },
+      { title: "Pipeline — Lumix - HScale" },
       { name: "description", content: "Pipeline de leads em atendimento." },
     ],
   }),
