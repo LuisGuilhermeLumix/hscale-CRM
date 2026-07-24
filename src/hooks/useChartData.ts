@@ -5,7 +5,7 @@ import { startOfDayUTC, endOfDayUTC, utcToLocalDateStr, getDaysInRange } from '@
 import { getLeadOrigin } from '@/lib/events'
 import { parseNum } from '@/lib/metrics'
 
-const TABLE = 'oneclick_info_br_CRM'
+const TABLE = 'hscale_info_br_CRM'
 
 export interface ChartPoint {
   date: string

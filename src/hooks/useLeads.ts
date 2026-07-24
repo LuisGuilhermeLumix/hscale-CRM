@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase'
 import { useFilters } from './useFilters'
 import { startOfDayUTC, endOfDayUTC } from '@/lib/dates'
 
-const TABLE = 'oneclick_info_br_CRM'
+const TABLE = 'hscale_info_br_CRM'
 
 export interface LeadRow {
   id: string

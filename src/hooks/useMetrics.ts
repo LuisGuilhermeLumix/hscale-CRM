@@ -21,7 +21,7 @@ import {
   calcComissaoLumix,
 } from '@/lib/metrics'
 
-const TABLE = 'oneclick_info_br_CRM'
+const TABLE = 'hscale_info_br_CRM'
 
 export interface DashboardMetrics {
   leadsTotal: number

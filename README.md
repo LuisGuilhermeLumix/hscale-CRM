@@ -1,6 +1,6 @@
-# Tailgrab CRM — Lumix Recovery Dashboard
+# HScale CRM — Lumix Recovery Dashboard
 
-Dashboard de recuperação de vendas + tracking codes da Tailgrab.
+Dashboard de recuperação de vendas da HScale (infoproduto "Manuscrito dos Milagres").
 
 Stack: React 19 · TanStack Router · Tailwind 4 · Supabase · Recharts · Vite
 
@@ -32,7 +32,7 @@ O projeto inclui `Dockerfile` multi-stage (build Node + runtime nginx servindo o
 ### Passo a passo
 
 1. No EasyPanel, criar um novo **App** → tipo **Dockerfile**.
-2. Conectar o repositório `LuisGuilhermeLumix/tailgrab-CRM`.
+2. Conectar o repositório `LuisGuilhermeLumix/hscale-CRM`.
 3. Em **Build Settings**, configurar os **Build Args** (Vite embute em tempo de build):
    - `VITE_SUPABASE_URL` = URL do projeto Supabase
    - `VITE_SUPABASE_ANON_KEY` = anon key do projeto Supabase
@@ -46,9 +46,9 @@ O projeto inclui `Dockerfile` multi-stage (build Node + runtime nginx servindo o
 docker build \
   --build-arg VITE_SUPABASE_URL="https://xxx.supabase.co" \
   --build-arg VITE_SUPABASE_ANON_KEY="eyJhbGc..." \
-  -t tailgrab-crm .
+  -t hscale-crm .
 
-docker run -p 8080:80 tailgrab-crm
+docker run -p 8080:80 hscale-crm
 # abrir http://localhost:8080
 ```
 
@@ -63,12 +63,23 @@ Basta um `git push` na branch conectada — o EasyPanel rebuilda automaticamente
 ```
 src/
 ├── components/      # Sidebar, AppLayout, MetricCard, tabelas, gráficos
-├── hooks/           # useAuth, useFilters, useMetrics, useLeads, useTracking, useChartData
-├── lib/             # supabase client, format helpers
-├── routes/          # login, dashboard, tracking (TanStack Router file-based)
+├── hooks/           # useAuth, useFilters, useMetrics, useLeads, useProducts, useChartData
+├── lib/             # supabase client, events, metrics, format helpers
+├── routes/          # login, dashboard, pipeline (TanStack Router file-based)
 └── styles.css       # Tailwind + tokens de design
 ```
 
-Dados vêm do Supabase via:
-- `tailgrab_nutra_eua_sms_vendas` / `tailgrab_nutra_eua_sms_disparos` → dashboard
-- `tailgrab_nutra_eua_sms_TC` → tracking codes
+Dados vêm do Supabase, tabela única `hscale_info_br_CRM`:
+
+| Coluna | Tipo | Descrição |
+|--------|------|-----------|
+| `created_at` | timestamptz | Data/hora do evento |
+| `name` / `number` / `email` | text | Dados do lead |
+| `product` | text | Produto ("Manuscrito dos Milagres") |
+| `Event` | text | `abandoned_cart`, `generated_pix`, `refused_card`, `order_paid` |
+| `utm_source` | text | `WPP_AC_xx` / `WPP_GP_xx` / `WPP_RC_xx` (recuperação) ou sem `WPP` (front) |
+| `($)` | text | Valor no formato `"R$ 99,00"` |
+| `status` | text | Status do lead no pipeline |
+
+> ⚠️ `Event` tem **E maiúsculo** — usar `event` minúsculo retorna zero silenciosamente.
+> ⚠️ `($)` é **text**, não numeric. Sempre passar por `parseNum()` (`src/lib/metrics.ts`) antes de qualquer cálculo; em SQL, `REPLACE(REGEXP_REPLACE("($)", '[^0-9,]','','g'), ',', '.')::numeric`.

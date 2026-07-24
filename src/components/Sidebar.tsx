@@ -19,8 +19,11 @@ export function Sidebar({ onNavigate }: SidebarProps = {}) {
 
   return (
     <aside className="flex h-full w-full flex-col bg-[#0a0a0a] border-r border-[#141414] px-3 py-5">
-      <div className="px-2 pb-7 mb-2 border-b border-[#1a1a1a] flex items-center">
+      <div className="px-2 pb-7 mb-2 border-b border-[#1a1a1a] flex flex-col items-center">
         <Logo variant="icon" className="h-20 w-auto object-contain mx-auto" />
+        <span className="text-[11px] font-semibold tracking-wide text-[#666]">
+          <span className="text-[#80d7f8]">Lumix</span> - HScale
+        </span>
       </div>
 
       <div className="px-2 mt-2 mb-1.5">

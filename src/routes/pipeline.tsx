@@ -11,14 +11,14 @@ import { startOfDayUTC, endOfDayUTC } from "@/lib/dates";
 export const Route = createFileRoute("/pipeline")({
   head: () => ({
     meta: [
-      { title: "Pipeline — Lumix - One Click CRM" },
+      { title: "Pipeline — Lumix - HScale CRM" },
       { name: "description", content: "Pipeline de leads em atendimento." },
     ],
   }),
   component: PipelinePage,
 });
 
-const TABLE = "oneclick_info_br_CRM";
+const TABLE = "hscale_info_br_CRM";
 
 interface PipelineLead {
   id: number;
